@@ -1,5 +1,3 @@
-# Welcome to the gnome-github-manager wiki!
-
 GitHub Manager is a small GNOME Shell extension that integrates GitHub inside the GNOME Desktop Environment. It currently allows to view GitHub notifications as GNOME Desktop notification and to keep track on how many unread notification you have on GitHub.
 
 ## Features
@@ -11,7 +9,7 @@ GitHub Manager is a small GNOME Shell extension that integrates GitHub inside th
    - No notification: only the count will be updated
 * Configurable actions on the notification
 
-More feature are planned for future development (if free time allows it :rofl:).
+More features are planned for future development (if free time allows it :rofl:).
 
 ## Bug Reporting
 
@@ -20,7 +18,11 @@ Bugs should be reported to the [GitHub issues tracker](https://github.com/mackdk
 ## Quick Links
 
 * User guide
-* Developer guide
+* [[Developer guide]]
+    - [[Setting up the environment]]
+    - [[How to contribute]]
+    - [[Translating the extension]]
+    - [[Configure the logging system]]
 * Changelog
 
 ## License
