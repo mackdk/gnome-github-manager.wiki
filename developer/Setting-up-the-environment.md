@@ -1,33 +1,12 @@
-In order to start hacking the project you need to have installed Node.js and Yarn (classic). Moreover, the build process requires these additional tools:
+In order to start hacking the project you can either:
 
-* gettext, for translation processing
-* jq, for json processing
-* rsync, to deploy locally the extension
-* zip, to create the final zip package
-
-## Installing the prerequisites
-
-Depending on your distribution, you should install the all the packages mentioned above. Here are the commands that you can use for commonly used distributions:
-
-openSUSE:
-```
-sudo zypper install git nodejs18 gettext-tools jq rsync zip
-```
-
-Fedora:
-```
-sudo dnf install jq git gettext nodejs rsync zip
-```
-
-Ubuntu:
-```
-sudo apt-get install jq git gettext nodejs npm rsync zip
-```
-
-Archlinux:
-```
-sudo pacman -S jq git gettext nodejs-lts-hydrogen npm rsync zip
-```
+* use the pre-configured dev container, which contains all the needed pieces of software. It also maps the user extension installation path inside the container to ease the deployment.
+* have Node.js and Yarn (classic) installed, plus the following additional tools required by the build process:  
+   * gettext, for translation processing
+   * jq, for json processing
+   * yq, for yaml processing
+   * rsync, to deploy locally the extension
+   * zip, to create the final zip package
 
 ## Cloning the repository
 
@@ -71,12 +50,18 @@ The following yarn commands are available to ease the development process:
     - `lint`: performs static analysis on the TypeScript source code using `eslint`.
     - `sync`: copies the compiled code to the local extension folder `~/.local/share/gnome-shell/extensions/`. Then by restarting GNOME you will be able to run the with your latest changes.
     - `updateTranslations`: Updates the pot template with the latest strings to translate.
-    - `followLogs`: show the log entries written by the extension. See the logging page for more pieces of information.
+    - `followLogs`: show the log entries written by the extension. See the logging page for more pieces of information. Please note that this task does currently not work within the dev container.
     - `createZip`: create the zip archive for distribution.
 * Composite commands:
     - `build`: compiles and updates the translations.
     - `deploy`: compiles, updates the translations and sync the extension to the local extensions folder.
     - `package`: compiles, updates the translations and create the zip archive.
+
+When using Wayland, to run the extension after a deployment without having to restart the Gnome Shell, a nested session can be spawned using the following command:
+
+```
+$> dbus-run-session -- gnome-shell --nested --wayland
+```
 
 ## Directory Structure
 
